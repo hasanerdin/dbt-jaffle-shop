@@ -1,0 +1,37 @@
+models:
+  - name: stg_stripe__payment
+    description: This model consolidates payment information from Stripe, providing a detailed view of each payment transaction, including its method, status, and associated order.
+    columns:
+      - name: PAYMENT_ID
+        description: A unique identifier for each payment transaction.
+        data_tests:
+          - unique
+          - not_null
+      - name: ORDER_ID
+        description: The identifier for the order associated with the payment.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('stg_jaffle_shop__orders')
+                field: order_id
+      - name: PAYMENT_METHOD
+        description: "{{ doc('payment_method') }}"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: 
+                values: ['coupon', 'bank_transfer', 'gift_card', 'credit_card']
+      - name: PAYMENT_STATUS
+        description: The status of the payment, indicating whether it was successful or failed.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: 
+                values: ['success', 'fail']
+      - name: PAYMENT_AMOUNT
+        description: The total amount of the payment transaction.
+      - name: PAYMENT_CREATED
+        description: The date when the payment was created.
+      - name: _BATCHED_AT
+        description: The timestamp indicating when the data was batched.
